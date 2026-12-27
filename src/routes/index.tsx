@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { toast } from "sonner";
-import saasThumb from "@/assets/saas-dashboard-thumb.png.asset.json";
 
 
 const EMAILJS_SERVICE_ID = "service_8v01c7l";
@@ -30,7 +29,6 @@ import {
   MessageCircle,
   Figma,
   GraduationCap,
-  Star,
 } from "lucide-react";
 import portrait from "@/assets/sinu-portrait.png";
 import { Nav } from "@/components/portfolio/Nav";
@@ -88,15 +86,6 @@ const services = [
   },
 ];
 
-const projectStages = [
-  "Problem Statement",
-  "Research",
-  "Wireframes",
-  "Final UI",
-  "User Flow",
-  "Design Process",
-];
-
 function Portfolio() {
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -105,7 +94,6 @@ function Portfolio() {
       <About />
       <Skills />
       <Services />
-      <Projects />
       <Contact />
       <Footer />
     </main>
@@ -138,10 +126,10 @@ function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href="#projects"
+              href="#services"
               className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition-all hover:shadow-[0_0_40px_-5px_var(--accent)]"
             >
-              View Portfolio
+              Explore Services
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <a
@@ -350,89 +338,6 @@ function Services() {
   );
 }
 
-/* ---------------- PROJECTS ---------------- */
-function Projects() {
-  const placeholders = [
-    { title: "Mobile Banking Redesign", tag: "Case Study", href: "/case-studies/mobile-banking-redesign.html", image: null as string | null },
-    { title: "SaaS Dashboard UX", tag: "Web App", href: "/case-studies/saas-dashboard-ux.html", image: saasThumb.url },
-    { title: "E-commerce Experience", tag: "Mobile", href: null as string | null, image: null as string | null },
-    { title: "Design System Kit", tag: "System", href: null as string | null, image: null as string | null },
-  ];
-  return (
-    <section id="projects" className="border-t border-border/60 py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeading
-          eyebrow="Projects"
-          title={<>Selected work — <span className="text-accent">case studies</span>.</>}
-          description="Live case studies documenting the full design process from problem to interface."
-        />
-
-        <div className="grid gap-6 md:grid-cols-2">
-          {placeholders.map((p, i) => {
-            const Wrapper: "a" | "article" = p.href ? "a" : "article";
-            return (
-            <Wrapper
-              key={p.title}
-              {...(p.href ? { href: p.href, target: "_blank", rel: "noreferrer" } : {})}
-              className="group relative block overflow-hidden rounded-3xl border border-border bg-surface p-6 transition-all hover:border-accent/60"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-background ring-1 ring-border">
-                {p.image ? (
-                  <img
-                    src={p.image}
-                    alt={`${p.title} case study preview`}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <div className="absolute inset-0 grid-bg opacity-60" />
-                )}
-                <div className="absolute inset-0 grid place-items-center">
-                  <div className="rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent backdrop-blur-md">
-                    {p.href ? "View Case Study" : "Coming Soon"}
-                  </div>
-                </div>
-
-                <div
-                  className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-accent/15 blur-2xl transition-all group-hover:bg-accent/30"
-                  style={{ animationDelay: `${i * 0.2}s` }}
-                />
-              </div>
-              <div className="mt-5 flex items-start justify-between gap-4">
-                <div>
-                  <div className="text-xs uppercase tracking-wider text-accent">{p.tag}</div>
-                  <h3 className="mt-1 font-display text-xl font-semibold">{p.title}</h3>
-                </div>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-border text-muted-foreground transition-colors group-hover:border-accent group-hover:text-accent">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </div>
-            </Wrapper>
-            );
-          })}
-        </div>
-
-
-        <div className="mt-10 rounded-3xl border border-dashed border-border bg-surface/50 p-8">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-accent">
-            <Star className="h-3.5 w-3.5" /> Each case study will cover
-          </div>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {projectStages.map((s) => (
-              <span
-                key={s}
-                className="rounded-full border border-border bg-background px-4 py-1.5 text-sm text-muted-foreground"
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- CONTACT ---------------- */
 function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -590,7 +495,6 @@ function Footer() {
           <li><a href="#about" className="hover:text-accent">About</a></li>
           <li><a href="#skills" className="hover:text-accent">Skills</a></li>
           <li><a href="#services" className="hover:text-accent">Services</a></li>
-          <li><a href="#projects" className="hover:text-accent">Projects</a></li>
           <li><a href="#contact" className="hover:text-accent">Contact</a></li>
         </ul>
         <div className="flex items-center gap-3">
